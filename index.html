@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Allen | Fraud Analysis, Financial Crime & Cybersecurity</title>
+  <meta name="description" content="Professional portfolio of David Allen — Fraud Operations professional at Bank of America, Criminology graduate, and Certified Penetration Tester specializing in financial crime, AML, and cybersecurity." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+      --navy: #0b1f3a;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+      --radius: 14px;
+      --max-width: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #1d4ed8, #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.35rem;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.2s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px -6px rgba(29, 78, 216, 0.55);
+    }
+
+    .btn-primary:hover { background: #1e40af; transform: translateY(-1px); }
+
+    .btn-outline {
+      background: #fff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, #e0f2fe 0%, #dbeafe 45%, #f0f9ff 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      inset: -40% -10%;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(59, 130, 246, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(14, 165, 233, 0.18), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3.5rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--accent-border);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+      margin-bottom: 0.7rem;
+    }
+
+    .tagline {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .hero-summary {
+      color: #334155;
+      max-width: 640px;
+      font-size: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .signature-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow);
+      border-radius: 18px;
+      padding: 1.4rem;
+      text-align: right;
+    }
+
+    .signature-script {
+      font-family: 'Allura', cursive;
+      font-size: 3.2rem;
+      line-height: 1;
+      color: var(--navy);
+      border-bottom: 2px solid var(--navy);
+      display: inline-block;
+      padding-bottom: 0.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .signature-meta {
+      text-align: left;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .signature-meta strong { color: var(--navy); }
+
+    /* Main layout */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4.5rem;
+    }
+
+    section {
+      margin-bottom: 4rem;
+      scroll-margin-top: 85px;
+    }
+
+    .section-header {
+      margin-bottom: 1.6rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 0.97rem;
+    }
+
+    /* Cards & grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      box-shadow: 0 4px 20px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      color: var(--navy);
+      margin-bottom: 0.55rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card p, .card li {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+    }
+
+    ul.clean-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    ul.clean-list li {
+      position: relative;
+      padding-left: 1.2rem;
+    }
+
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #1e3a8a;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    /* Experience */
+    .exp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .exp-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1.1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .exp-top h3 { font-size: 1.25rem; color: var(--navy); }
+    .exp-role { font-weight: 600; color: var(--accent); font-size: 0.96rem; }
+    .exp-sub { font-style: italic; color: var(--text-muted); font-size: 0.88rem; }
+
+    details.acc {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      margin-top: 0.8rem;
+      overflow: hidden;
+    }
+
+    details.acc summary {
+      cursor: pointer;
+      padding: 0.85rem 1rem;
+      font-weight: 600;
+      color: var(--navy);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.acc summary::after {
+      content: "+";
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+
+    details.acc[open] summary::after { content: "−"; }
+
+    details.acc .acc-body {
+      padding: 0 1rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Projects */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .project-domain {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .project-card h3 {
+      font-size: 1.05rem;
+      line-height: 1.35;
+    }
+
+    .project-card .btn {
+      margin-top: 1.1rem;
+      width: fit-content;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.84rem;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      max-width: 820px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: 0 25px 60px rgba(2, 6, 23, 0.35);
+      position: relative;
+    }
+
+    .modal-close {
+      position: sticky;
+      top: 0;
+      float: right;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .modal h2 { font-size: 1.45rem; color: var(--navy); margin-bottom: 0.35rem; }
+    .modal h3 { font-size: 1.02rem; color: var(--navy); margin: 1.25rem 0 0.45rem; }
+    .modal p, .modal li { color: var(--text-muted); font-size: 0.94rem; }
+    .modal ul { padding-left: 1.2rem; display: grid; gap: 0.35rem; margin-top: 0.35rem; }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      margin: 1rem 0;
+      font-size: 0.88rem;
+    }
+
+    .meta-grid strong { color: var(--navy); }
+
+    table.findings {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+      font-size: 0.87rem;
+    }
+
+    table.findings th,
+    table.findings td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.7rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.findings th {
+      background: var(--surface-alt);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .callout {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: #1e3a8a;
+    }
+
+    /* Contact / Footer */
+    .contact-box {
+      background: linear-gradient(135deg, var(--navy), #1e3a8a);
+      color: #fff;
+      border-radius: 18px;
+      padding: 2.2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .contact-box h2 { font-size: 1.55rem; margin-bottom: 0.35rem; }
+    .contact-box p { color: #cbd5e1; max-width: 520px; font-size: 0.95rem; }
+    .contact-box .btn-outline {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(255,255,255,0.28);
+      color: #fff;
+    }
+    .contact-box .btn-outline:hover { background: rgba(255,255,255,0.2); color: #fff; }
+    .contact-box .btn-primary { background: #fff; color: var(--navy); }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero-inner { grid-template-columns: 1fr; padding-top: 3rem; }
+      .signature-card { text-align: left; }
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      .meta-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <span class="brand-mark">DA</span>
+        <span>David Allen</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#expertise">Expertise</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero-banner">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">Fraud Analysis • Financial Crime • Cybersecurity</div>
+        <h1>David Allen</h1>
+        <div class="tagline">Fraud Operations Specialist | Criminology Graduate | Certified Penetration Tester</div>
+        <p class="hero-summary">
+          Welcome to my professional portfolio. I am a fraud analysis professional at Bank of America with an academic background in Criminology and Police Administration and a growing technical foundation in cybersecurity, AML, and digital forensics.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">Explore Projects</a>
+          <a href="#experience" class="btn btn-outline">Professional Experience</a>
+        </div>
+      </div>
+
+      <div class="signature-card">
+        <div class="signature-script">David Allen</div>
+        <div class="signature-meta">
+          <div><strong>Current:</strong> Pre-Arbitration Associate — Bank of America</div>
+          <div><strong>Degree:</strong> Criminology & Police Administration</div>
+          <div><strong>Certification:</strong> Certified Penetration Tester (CPT)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="section-header">
+        <h2>About & Professional Focus</h2>
+        <p>Where financial crime investigation meets offensive security and digital forensics.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Executive Summary</h3>
+          <p>
+            My professional interests lie at the intersection of <strong>financial crime, fraud investigation, anti-money laundering (AML), and information security</strong>. Through hands-on banking operations experience at Bank of America, technical security projects, and continuous learning, I aim to identify threats, analyze suspicious activities, and understand the evolving landscape of financial and cybercrime.
+          </p>
+          <div class="pill-row">
+            <span class="pill">Credit Card Fraud</span>
+            <span class="pill">Pre-Arbitration</span>
+            <span class="pill">AML / SAR</span>
+            <span class="pill">Penetration Testing</span>
+            <span class="pill">OSINT</span>
+            <span class="pill">Digital Forensics</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Core Snapshot</h3>
+          <ul class="clean-list">
+            <li><strong>Role:</strong> Pre-Arbitration Associate (Fraud Analyst – Credit Card Fraud Operations)</li>
+            <li><strong>Organization:</strong> Bank of America</li>
+            <li><strong>Academic:</strong> Criminology & Police Administration</li>
+            <li><strong>Certification:</strong> Certified Penetration Tester (CPT)</li>
+            <li><strong>Operational Tools:</strong> LexisNexis, TSYS, Visa / Mastercard / Amex dispute systems</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERTISE -->
+    <section id="expertise">
+      <div class="section-header">
+        <h2>Areas of Focus</h2>
+        <p>Combining fraud operations expertise with technical security and investigative knowledge.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Financial Crime & Fraud Operations</h3>
+          <ul class="clean-list">
+            <li>Financial Fraud Analysis</li>
+            <li>Fraud Investigation & Dispute Resolution</li>
+            <li>Chargeback & Pre-Arbitration Operations</li>
+            <li>Financial Crime & Anti-Money Laundering (AML)</li>
+            <li>Payment Network Guidelines (Visa, Mastercard, Amex, Discover)</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Cybersecurity & Digital Investigations</h3>
+          <ul class="clean-list">
+            <li>Penetration Testing & Vulnerability Assessment</li>
+            <li>Open-Source Intelligence (OSINT)</li>
+            <li>Digital Forensics Fundamentals</li>
+            <li>Threat Identification & Account Takeover Analysis</li>
+            <li>Web Application & Network Security</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+      <div class="section-header">
+        <h2>Professional Experience</h2>
+        <p>Front-line credit card fraud investigation and dispute lifecycle operations.</p>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-top">
+          <div>
+            <h3>Bank of America</h3>
+            <div class="exp-role">Fraud Analyst | Credit Card Fraud Operations</div>
+            <div class="exp-sub">Official Job Designation: Pre-Arbitration Associate</div>
+          </div>
+          <div class="pill-row" style="margin-top:0; align-self:flex-start;">
+            <span class="pill">Chargebacks</span>
+            <span class="pill">Pre-Arbitration</span>
+            <span class="pill">Fraud Disputes</span>
+          </div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1rem;">
+          Working in the Credit Card Fraud Department at Bank of America, with hands-on experience across chargeback processing and pre-arbitration operations. My responsibilities involve reviewing fraud-related disputes, analyzing merchant responses, evaluating liability, and applying card network guidelines throughout the dispute lifecycle.
+        </p>
+
+        <details class="acc" open>
+          <summary>Chargeback Operations</summary>
+          <div class="acc-body">
+            <ul class="clean-list">
+              <li>Review inbound credit card fraud disputes and identify applicable dispute reason codes.</li>
+              <li>Assess transaction data, customer claims, and merchant documentation for validity.</li>
+              <li>Ensure chargeback filings comply with card network rules and regulatory timelines.</li>
+              <li>Identify fraudulent patterns and escalate high-risk cases where necessary.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="acc">
+          <summary>Pre-Arbitration Operations</summary>
+          <div class="acc-body">
+            <ul class="clean-list">
+              <li>Analyze merchant responses and representment evidence in escalated dispute cases.</li>
+              <li>Evaluate financial liability under Visa, Mastercard, and American Express dispute guidelines.</li>
+              <li>Draft and review pre-arbitration cases to minimize financial loss and resolve disputes before formal arbitration.</li>
+              <li>Maintain accurate case documentation throughout the dispute lifecycle.</li>
+            </ul>
+          </div>
+        </details>
+
+        <div style="margin-top: 1.35rem; padding-top: 1.1rem; border-top: 1px solid var(--border); display: grid; gap: 1rem;">
+          <div>
+            <strong style="font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Operational & Investigation Tools</strong>
+            <div class="pill-row">
+              <span class="pill">LexisNexis</span>
+              <span class="pill">TSYS</span>
+            </div>
+          </div>
+          <div>
+            <strong style="font-size: 0.86rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);">Payment Network Systems</strong>
+            <div class="pill-row">
+              <span class="pill">Visa</span>
+              <span class="pill">Mastercard</span>
+              <span class="pill">American Express</span>
+              <span class="pill">Discover</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="section-header">
+        <h2>Projects & Case Studies</h2>
+        <p>Hands-on work across Cybersecurity, Financial Crime / AML, and Fraud Data Analytics. Click any project to view the full methodology and case study.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="cyber">Cybersecurity</button>
+        <button class="filter-btn" data-filter="aml">AML / Financial Crime</button>
+        <button class="filter-btn" data-filter="data">Data Analytics</button>
+      </div>
+
+      <div class="grid-3" id="projects-grid">
+
+        <article class="card project-card" data-category="cyber">
+          <div>
+            <div class="project-domain">Cybersecurity · Penetration Testing</div>
+            <h3>Web Application Penetration Test — Fintech Banking Portal (Lab)</h3>
+            <p style="margin-top:0.6rem;">
+              End-to-end black-box/gray-box VAPT lab identifying IDOR, SQL injection, stored XSS, and authentication weaknesses with CVSS scoring and remediation guidance.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Burp Suite</span>
+              <span class="pill">Nmap</span>
+              <span class="pill">OWASP Top 10</span>
+              <span class="pill">SQLmap</span>
+            </div>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('modal-pentest')">View Case Study →</button>
+        </article>
+
+        <article class="card project-card" data-category="aml">
+          <div>
+            <div class="project-domain">AML · Financial Crime</div>
+            <h3>AML Transaction Monitoring & Suspicious Activity Report (SAR) Case Study</h3>
+            <p style="margin-top:0.6rem;">
+              Investigation of structuring/smurfing, rapid layering, and mule-account indicators, resulting in Enhanced Due Diligence (EDD) and a regulator-style SAR narrative.
+            </p>
+            <div class="pill-row">
+              <span class="pill">SAR</span>
+              <span class="pill">KYC / CDD</span>
+              <span class="pill">OSINT</span>
+              <span class="pill">FATF Red Flags</span>
+            </div>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('modal-aml')">View Case Study →</button>
+        </article>
+
+        <article class="card project-card" data-category="data">
+          <div>
+            <div class="project-domain">Data Analytics · Fraud Ops</div>
+            <h3>Credit Card Fraud & Chargeback Analytics Dashboard</h3>
+            <p style="margin-top:0.6rem;">
+              EDA, behavioral risk features, fraud risk modeling, and interactive Power BI dashboard analyzing CNP fraud, velocity signals, and merchant chargeback concentration.
+            </p>
+            <div class="pill-row">
+              <span class="pill">Python</span>
+              <span class="pill">SQL</span>
+              <span class="pill">Power BI</span>
+              <span class="pill">Scikit-learn</span>
+            </div>
+          </div>
+          <button class="btn btn-outline" onclick="openModal('modal-analytics')">View Case Study →</button>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <div class="section-header">
+        <h2>Research, Learning & Certifications</h2>
+        <p>Continuous technical development and thought leadership in financial crime and cybersecurity.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>Certifications & Education</h3>
+          <ul class="clean-list">
+            <li><strong>Certified Penetration Tester (CPT)</strong></li>
+            <li><strong>Criminology & Police Administration</strong> — [Add University Name]</li>
+            <li>Continuous training in AML, Fraud Ops & Digital Forensics</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Learning Focus</h3>
+          <ul class="clean-list">
+            <li>Anti-Money Laundering (AML) & Transaction Monitoring</li>
+            <li>Digital Forensics & Incident Response</li>
+            <li>OSINT & Threat Intelligence</li>
+            <li>Card Network Dispute Rules & Chargeback Analytics</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Research Notes / Write-ups</h3>
+          <ul class="clean-list">
+            <li>The Intersection of Card Chargebacks and Cyber Fraud</li>
+            <li>OSINT Techniques in Modern Financial Investigations</li>
+            <li>Detecting Account Takeover (ATO) Through Transaction Velocity</li>
+            <li>AML Red Flags in Digital Banking & Prepaid Instruments</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-box">
+        <div>
+          <h2>Let’s Connect</h2>
+          <p>
+            Open to discussions on fraud operations, AML/financial crime analytics, penetration testing, and digital forensics.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <!-- REPLACE PLACEHOLDERS BELOW -->
+          <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
+          <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © <span id="year"></span> David Allen — Fraud Analysis, Financial Crime & Cybersecurity Portfolio.
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- MODAL 1: PENTEST -->
+  <div class="modal-backdrop" id="modal-pentest" onclick="closeOnBackdrop(event, 'modal-pentest')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-pentest')">✕</button>
+      <div class="project-domain">Cybersecurity · Penetration Testing</div>
+      <h2>Web Application Penetration Test — Fintech Banking Portal (Lab)</h2>
+
+      <div class="meta-grid">
+        <div><strong>Role:</strong> Penetration Tester</div>
+        <div><strong>Target:</strong> Vulnerable fintech/banking web app lab</div>
+        <div><strong>Framework:</strong> PTES, OWASP Testing Guide v4.2 / Top 10 (2021)</div>
+        <div><strong>Tools:</strong> Kali Linux, Nmap, Burp Suite, OWASP ZAP, SQLmap, Gobuster</div>
+      </div>
+
+      <h3>Objective</h3>
+      <p>
+        Simulate an external black-box/gray-box attack against a web-based financial portal to identify exploitable vulnerabilities across authentication, session management, access control, and business logic, and provide remediation guidance focused on preventing Account Takeover (ATO) and sensitive data exposure.
+      </p>
+
+      <h3>Methodology & Execution</h3>
+      <ul>
+        <li><strong>Reconnaissance & Enumeration:</strong> Host discovery and service fingerprinting with Nmap (<code>-sV -sC -A</code>), directory/endpoint discovery via Gobuster.</li>
+        <li><strong>Vulnerability Analysis:</strong> Intercepted HTTP/HTTPS traffic with Burp Suite; reviewed cookies, tokens, CORS, security headers, and authorization logic.</li>
+        <li><strong>Exploitation (Lab):</strong> Confirmed IDOR in account API, boolean-based blind SQL injection, stored XSS in profile fields, and missing rate limiting on authentication.</li>
+        <li><strong>Reporting:</strong> Documented PoC requests/responses, CVSS v3.1 severity scores, OWASP Top 10 mapping, and prioritized remediation steps.</li>
+      </ul>
+
+      <h3>Key Findings & Business Impact</h3>
+      <table class="findings">
+        <thead>
+          <tr>
+            <th>Vulnerability</th>
+            <th>Severity</th>
+            <th>Fraud / Cyber Impact</th>
+            <th>Remediation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>IDOR in Account API</td>
+            <td>High</td>
+            <td>Unauthorized viewing of statements & PII</td>
+            <td>Server-side authorization checks</td>
+          </tr>
+          <tr>
+            <td>SQL Injection</td>
+            <td>Critical</td>
+            <td>Database compromise / credential theft</td>
+            <td>Parameterized queries & input validation</td>
+          </tr>
+          <tr>
+            <td>Missing Login Rate Limit</td>
+            <td>Medium</td>
+            <td>Credential stuffing / Account Takeover</td>
+            <td>MFA, CAPTCHA, IP throttling</td>
+          </tr>
+          <tr>
+            <td>Stored XSS</td>
+            <td>High</td>
+            <td>Session theft / phishing redirects</td>
+            <td>Output encoding & CSP headers</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Fraud Operations Relevance:</strong> Technical flaws like IDOR and weak authentication directly enable Account Takeover (ATO) and unauthorized card disputes. Understanding attacker methodology strengthens fraud detection, dispute investigation, and chargeback defense.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: AML/SAR -->
+  <div class="modal-backdrop" id="modal-aml" onclick="closeOnBackdrop(event, 'modal-aml')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-aml')">✕</button>
+      <div class="project-domain">AML · Financial Crime</div>
+      <h2>AML Transaction Monitoring & Suspicious Activity Report (SAR) Case Study</h2>
+
+      <div class="meta-grid">
+        <div><strong>Role:</strong> AML / Financial Crime Investigator (Simulation)</div>
+        <div><strong>Case Type:</strong> Structuring (Smurfing), Rapid Layering, Mule Network</div>
+        <div><strong>Framework:</strong> FATF Recommendations, BSA/AML Red Flags, FinCEN-style SAR</div>
+        <div><strong>Tools:</strong> SQL/Excel, KYC/CDD checklist, OSINT/adverse media screening</div>
+      </div>
+
+      <h3>Objective</h3>
+      <p>
+        Conduct an end-to-end investigation of alerts generated by transaction monitoring, perform Customer Due Diligence (CDD) and Enhanced Due Diligence (EDD), assess money-laundering risk, and draft a regulator-ready Suspicious Activity Report (SAR) narrative.
+      </p>
+
+      <h3>Methodology & Execution</h3>
+      <ul>
+        <li><strong>Alert Triage & KYC Review:</strong> Compared stated occupation/income and expected volume against actual turnover.</li>
+        <li><strong>Transaction Pattern Analysis:</strong> Identified multiple cash deposits just below the $10,000 CTR threshold (structuring), rapid outbound transfers to newly added beneficiaries (layering), and shared device/IP/address indicators (mules).</li>
+        <li><strong>Enhanced Due Diligence & OSINT:</strong> Adverse media and open-source checks revealed shell-company characteristics and no verifiable physical operations.</li>
+        <li><strong>SAR Narrative Drafting:</strong> Structured around the 5 W’s (Who, What, When, Where, Why) with clear red-flag justification and escalation recommendation.</li>
+      </ul>
+
+      <h3>Red Flag Matrix & Outcome</h3>
+      <table class="findings">
+        <thead>
+          <tr>
+            <th>Indicator</th>
+            <th>Observation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Structuring</td>
+            <td>22 deposits below reporting threshold over 14 days</td>
+          </tr>
+          <tr>
+            <td>Rapid Movement</td>
+            <td>85% of funds transferred out within 24–48 hours</td>
+          </tr>
+          <tr>
+            <td>Counterparty Risk</td>
+            <td>6 newly created beneficiaries in high-risk regions</td>
+          </tr>
+          <tr>
+            <td>KYC Mismatch</td>
+            <td>Stated revenue far below actual account activity</td>
+          </tr>
+          <tr>
+            <td>Risk Rating / Decision</td>
+            <td>High — Escalate for SAR filing & relationship review</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Fraud Operations Relevance:</strong> Connects front-line chargeback/fraud operations with upstream financial crime detection—understanding how illicit funds enter and move through banking and card ecosystems before surfacing as disputes.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: ANALYTICS -->
+  <div class="modal-backdrop" id="modal-analytics" onclick="closeOnBackdrop(event, 'modal-analytics')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('modal-analytics')">✕</button>
+      <div class="project-domain">Data Analytics · Fraud Operations</div>
+      <h2>Credit Card Fraud & Chargeback Analytics Dashboard</h2>
+
+      <div class="meta-grid">
+        <div><strong>Role:</strong> Fraud Data Analyst</div>
+        <div><strong>Dataset:</strong> Synthetic/public credit card transaction & dispute dataset</div>
+        <div><strong>Tools:</strong> Python (Pandas, NumPy, Scikit-learn, Matplotlib/Seaborn), SQL, Power BI</div>
+        <div><strong>Output:</strong> Risk-scoring model + 3-page interactive dashboard</div>
+      </div>
+
+      <h3>Objective</h3>
+      <p>
+        Analyze historical card transaction and chargeback data to uncover fraud patterns, build a risk-scoring model, and design an interactive dashboard that helps fraud teams prioritize high-risk alerts and reduce false positives.
+      </p>
+
+      <h3>Methodology & Execution</h3>
+      <ul>
+        <li><strong>Data Cleaning & EDA:</strong> Handled missing values, normalized timestamps, addressed class imbalance; analyzed fraud/chargeback rates by merchant category (MCC), channel (CNP vs POS), geography, and time of day.</li>
+        <li><strong>Feature Engineering:</strong> Transaction velocity (1h / 24h counts), amount deviation from customer baseline, night-time spike indicator, and new device/beneficiary flag.</li>
+        <li><strong>SQL & Rule-Based Segmentation:</strong> Calculated merchant chargeback ratios, dispute reason-code distribution, and high-risk concentration.</li>
+        <li><strong>Modeling & Dashboarding:</strong> Trained classification/anomaly models (Logistic Regression / Random Forest / Isolation Forest); evaluated Precision, Recall, F1-score, and ROC-AUC; built a 3-page Power BI dashboard (KPIs, Risk Segmentation, High-Risk Alert Queue).</li>
+      </ul>
+
+      <h3>Key Insights & Outcomes</h3>
+      <ul>
+        <li><strong>CNP & High-Risk MCCs:</strong> Accounted for a disproportionate share of fraud losses relative to volume.</li>
+        <li><strong>Velocity Signal:</strong> Transactions with more than 3 attempts within 10 minutes correlated strongly with fraud and Account Takeover (ATO).</li>
+        <li><strong>Outcome:</strong> Improved alert prioritization and demonstrated how data-driven triage supports pre-arbitration and chargeback teams in liability decisions.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>Fraud Operations Relevance:</strong> Directly aligns with credit card fraud operations—translating raw transaction and dispute data into actionable intelligence for chargeback review, merchant risk assessment, and pre-arbitration liability decisions.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dynamic year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Project filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Modal controls
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeOnBackdrop(event, id) {
+      if (event.target.id === id) closeModal(id);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-backdrop.open').forEach(m => {
+          m.classList.remove('open');
+          document.body.style.overflow = '';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
