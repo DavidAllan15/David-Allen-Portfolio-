@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Allen — Fraud Operations, AML & Cybersecurity</title>
+  <meta name="description" content="Portfolio of David Allen — Pre-Arbitration Associate at Bank of America, Criminology graduate, and Certified Penetration Tester." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f3ee;
+      --paper-card: #fbfaf7;
+      --ink: #0c1524;
+      --ink-soft: #334155;
+      --ink-muted: #64748b;
+      --line: #d6d3c9;
+      --line-strong: #b8b3a6;
+      --cobalt: #1d4ed8;
+      --cobalt-soft: #e9effd;
+      --critical: #b91c1c;
+      --high: #c2410c;
+      --medium: #a16207;
+      --ok: #0f766e;
+      --mono: 'IBM Plex Mono', monospace;
+      --sans: 'IBM Plex Sans', sans-serif;
+      --display: 'Space Grotesk', sans-serif;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.62;
+      overflow-x: hidden;
+      background-image:
+        linear-gradient(to right, rgba(12, 21, 36, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(12, 21, 36, 0.032) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--cobalt);
+      z-index: 200;
+      transition: width 0.08s linear;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.82em;
+      background: #e8e6de;
+      padding: 0.1rem 0.32rem;
+      border: 1px solid var(--line);
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(244, 243, 238, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-wrap {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .brand-index {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.16rem 0.42rem;
+      font-size: 0.72rem;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 1.55rem;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-soft);
+    }
+
+    nav a {
+      position: relative;
+      padding: 0.2rem 0;
+      transition: color 0.2s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 1.5px;
+      background: var(--cobalt);
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover { color: var(--ink); }
+    nav a:hover::after { width: 100%; }
+
+    .nav-cta {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border: 1px solid var(--ink);
+      padding: 0.45rem 0.85rem;
+      background: transparent;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* Hero */
+    .masthead {
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #e6eefc 0%, #f4f3ee 100%);
+      overflow: hidden;
+    }
+
+    .wave-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.78;
+      animation: gentleWave 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes gentleWave {
+      from { transform: translateY(-4px) scale(1.01); }
+      to { transform: translateY(6px) scale(1.03); }
+    }
+
+    .masthead-inner {
+      position: relative;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 4rem 1.5rem 3.4rem;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2.4rem;
+      align-items: end;
+    }
+
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--cobalt);
+      margin-bottom: 1rem;
+    }
+
+    .kicker-line {
+      width: 32px;
+      height: 1px;
+      background: var(--cobalt);
+    }
+
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2.6rem, 5.2vw, 4rem);
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+    }
+
+    .discipline {
+      font-family: var(--mono);
+      font-size: 0.87rem;
+      color: var(--ink);
+      background: rgba(255,255,255,0.72);
+      border-left: 2px solid var(--cobalt);
+      padding: 0.45rem 0.8rem;
+      display: inline-block;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-lead {
+      max-width: 630px;
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      margin-bottom: 1.55rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.79rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.7rem 1.1rem;
+      border: 1px solid var(--ink);
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+
+    .btn-solid {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn-solid:hover {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.6);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      background: #fff;
+      transform: translateY(-2px);
+      border-color: var(--cobalt);
+      color: var(--cobalt);
+    }
+
+    /* Signature Card */
+    .dossier-stamp {
+      background: rgba(251, 250, 247, 0.92);
+      border: 1px solid var(--line-strong);
+      padding: 1.35rem 1.4rem;
+      box-shadow: 8px 8px 0 rgba(12, 21, 36, 0.06);
+      position: relative;
+    }
+
+    .dossier-stamp::before {
+      content: "PORTFOLIO 2026";
+      position: absolute;
+      top: -9px;
+      right: 12px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      padding: 0.1rem 0.45rem;
+    }
+
+    .sig-script {
+      font-family: 'Allura', cursive;
+      font-size: 3.3rem;
+      line-height: 0.95;
+      color: var(--ink);
+      text-align: right;
+      border-bottom: 1.5px solid var(--ink);
+      padding-bottom: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .meta-ledger {
+      display: grid;
+      gap: 0.52rem;
+      font-size: 0.82rem;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border-bottom: 1px dashed var(--line);
+      padding-bottom: 0.32rem;
+    }
+
+    .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .meta-key {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .meta-val {
+      font-weight: 500;
+      text-align: right;
+      color: var(--ink);
+    }
+
+    /* Main */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.5rem 5rem;
+    }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 70px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.9rem;
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 0.72rem;
+    }
+
+    .sec-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+    }
+
+    .sec-num {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--cobalt);
+      font-weight: 600;
+    }
+
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .sec-note {
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* About / Profile */
+    .statement-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 2.4rem;
+      align-items: start;
+    }
+
+    .statement-copy p {
+      font-size: 1.02rem;
+      color: var(--ink-soft);
+      margin-bottom: 1rem;
+    }
+
+    .statement-copy strong { color: var(--ink); }
+
+    .focus-columns {
+      display: grid;
+      gap: 1.15rem;
+    }
+
+    .focus-box {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      padding: 1.15rem 1.25rem;
+    }
+
+    .focus-box h3 {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--cobalt);
+      margin-bottom: 0.65rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+    }
+
+    .tag-list span {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.2rem 0.52rem;
+      color: var(--ink);
+    }
+
+    /* Experience */
+    .exp-ledger {
+      background: var(--paper-card);
+      border: 1px solid var(--line-strong);
+      padding: 1.9rem;
+    }
+
+    .exp-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 1.2rem;
+    }
+
+    .exp-header h3 {
+      font-family: var(--display);
+      font-size: 1.42rem;
+      color: var(--ink);
+    }
+
+    .exp-role {
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      color: var(--cobalt);
+      margin-top: 0.25rem;
+    }
+
+    .exp-official {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      margin-top: 0.2rem;
+    }
+
+    .accordion {
+      border: 1px solid var(--line);
+      background: var(--paper);
+      margin-top: 0.75rem;
+      transition: border-color 0.2s;
+    }
+
+    .accordion.open { border-color: var(--ink); }
+
+    .acc-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0.92rem 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .acc-icon {
+      font-size: 1.1rem;
+      transition: transform 0.3s ease;
+      color: var(--cobalt);
+    }
+
+    .accordion.open .acc-icon { transform: rotate(45deg); }
+
+    .acc-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion.open .acc-panel { grid-template-rows: 1fr; }
+
+    .acc-inner {
+      overflow: hidden;
+      padding: 0 1.1rem;
+    }
+
+    .accordion.open .acc-inner { padding-bottom: 1rem; }
+
+    .acc-inner ul {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+      border-top: 1px solid var(--line);
+      padding-top: 0.78rem;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+
+    .acc-inner li {
+      position: relative;
+      padding-left: 1.1rem;
+    }
+
+    .acc-inner li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--cobalt);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+    }
+
+    .systems-matrix {
+      margin-top: 1.45rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .matrix-block h4 {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    .tool-chip {
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      padding: 0.52rem 0.72rem;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tool-chip small {
+      font-weight: 400;
+      color: var(--ink-muted);
+      font-size: 0.65rem;
+    }
+
+    /* Projects Explorer */
+    .case-explorer {
+      display: grid;
+      grid-template-columns: 315px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .case-rail {
+      display: grid;
+      gap: 0.65rem;
+      position: sticky;
+      top: 82px;
+    }
+
+    .case-tab {
+      width: 100%;
+      text-align: left;
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      padding: 1rem 1.05rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-tab::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--cobalt);
+      transform: scaleY(0);
+      transition: transform 0.25s ease;
+      transform-origin: top;
+    }
+
+    .case-tab:hover {
+      border-color: var(--line-strong);
+      transform: translateX(3px);
+    }
+
+    .case-tab.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+      box-shadow: 6px 6px 0 rgba(29, 78, 216, 0.18);
+    }
+
+    .case-tab.active::before { transform: scaleY(1); }
+
+    .case-tab-code {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 0.25rem;
+      display: block;
+    }
+
+    .case-tab.active .case-tab-code { color: #93c5fd; }
+
+    .case-tab-title {
+      font-family: var(--display);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .case-tab-sub {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+    }
+
+    .case-tab.active .case-tab-sub { color: #cbd5e1; }
+
+    .case-stage {
+      background: var(--paper-card);
+      border: 1px solid var(--line-strong);
+      box-shadow: 10px 10px 0 rgba(12, 21, 36, 0.06);
+      min-height: 620px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .case-panel {
+      display: none;
+      padding: 1.7rem;
+      animation: dossierReveal 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .case-panel.active { display: block; }
+
+    @keyframes dossierReveal {
+      from { opacity: 0; transform: translateY(10px); filter: blur(2px); }
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .dossier-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px dashed var(--line-strong);
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .status-badge {
+      color: var(--ok);
+      border: 1px solid rgba(15, 118, 110, 0.35);
+      background: rgba(15, 118, 110, 0.08);
+      padding: 0.12rem 0.45rem;
+      font-weight: 600;
+    }
+
+    .status-badge.warn {
+      color: var(--high);
+      border-color: rgba(194, 65, 12, 0.35);
+      background: rgba(194, 65, 12, 0.08);
+    }
+
+    .case-panel h3 {
+      font-family: var(--display);
+      font-size: 1.48rem;
+      line-height: 1.18;
+      color: var(--ink);
+      margin: 0.95rem 0 0.55rem;
+      letter-spacing: -0.02em;
+    }
+
+    .case-summary {
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .kpi-cell {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.7rem 0.8rem;
+    }
+
+    .kpi-value {
+      font-family: var(--display);
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .kpi-label {
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 0.25rem;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .sub-tab-btn {
+      background: none;
+      border: 1px solid transparent;
+      padding: 0.36rem 0.68rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sub-tab-btn:hover { color: var(--ink); border-color: var(--line); }
+
+    .sub-tab-btn.active {
+      background: var(--cobalt-soft);
+      color: var(--cobalt);
+      border-color: rgba(29, 78, 216, 0.35);
+      font-weight: 600;
+    }
+
+    .sub-pane { display: none; }
+    .sub-pane.active { display: block; animation: fadeIn 0.25s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .chain {
+      display: grid;
+      gap: 0.82rem;
+      position: relative;
+      padding-left: 1.25rem;
+      border-left: 2px solid var(--line-strong);
+      margin-top: 0.4rem;
+    }
+
+    .chain-step {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.82rem 0.95rem;
+    }
+
+    .chain-step::before {
+      content: "";
+      position: absolute;
+      left: -1.63rem;
+      top: 1rem;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--cobalt);
+      border: 2px solid var(--paper-card);
+    }
+
+    .chain-step h4 {
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.28rem;
+    }
+
+    .chain-step p, .chain-step li {
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+    }
+
+    .finding-row {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .finding-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .finding-title {
+      font-weight: 600;
+      font-size: 0.91rem;
+      color: var(--ink);
+    }
+
+    .sev-pill {
+      font-family: var(--mono);
+      font-size: 0.67rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      padding: 0.12rem 0.45rem;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .sev-critical { background: var(--critical); }
+    .sev-high { background: var(--high); }
+    .sev-medium { background: var(--medium); }
+    .sev-ok { background: var(--ok); }
+
+    .bar-track {
+      height: 6px;
+      background: #e2e0d8;
+      overflow: hidden;
+      margin: 0.4rem 0 0.5rem;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-critical { background: var(--critical); }
+    .bar-high { background: var(--high); }
+    .bar-medium { background: var(--medium); }
+    .bar-ok { background: var(--ok); }
+
+    .finding-detail {
+      font-size: 0.83rem;
+      color: var(--ink-soft);
+    }
+
+    .error-snippet {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 0.75rem 0.9rem;
+      border-left: 3px solid var(--critical);
+      margin: 0.55rem 0;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+
+    .data-table-wrap {
+      overflow-x: auto;
+      margin-top: 0.55rem;
+      border: 1px solid var(--line);
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      background: var(--paper);
+    }
+
+    table.data-table th, table.data-table td {
+      padding: 0.42rem 0.65rem;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    table.data-table th {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      background: #e9e7df;
+      color: var(--ink);
+    }
+
+    table.data-table td.num, table.data-table th.num {
+      text-align: right;
+      font-family: var(--mono);
+    }
+
+    table.data-table tr:last-child td { border-bottom: none; }
+
+    .flow-diagram {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      margin: 0.75rem 0;
+    }
+
+    .flow-node {
+      background: var(--paper);
+      border: 1px solid var(--line-strong);
+      padding: 0.82rem;
+    }
+
+    .flow-node span {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      color: var(--cobalt);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .flow-node strong {
+      font-size: 0.86rem;
+      display: block;
+      color: var(--ink);
+    }
+
+    .flow-node small {
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+    }
+
+    .chart-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: 1rem;
+      margin-top: 0.7rem;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 58px;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.55rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+    }
+
+    .chart-row:last-child { margin-bottom: 0; }
+
+    .chart-bar-bg {
+      height: 10px;
+      background: #e2e0d8;
+    }
+
+    .chart-bar {
+      height: 100%;
+      background: var(--cobalt);
+    }
+
+    .ops-note {
+      margin-top: 0.95rem;
+      background: var(--cobalt-soft);
+      border-left: 3px solid var(--cobalt);
+      padding: 0.82rem 0.95rem;
+      font-size: 0.87rem;
+      color: #1e3a8a;
+    }
+
+    .disclaimer-box {
+      margin-top: 0.85rem;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      border-top: 1px dashed var(--line-strong);
+      padding-top: 0.62rem;
+    }
+
+    /* Research Section */
+    .research-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.3rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .research-card {
+      background: var(--paper-card);
+      border: 1px solid var(--line-strong);
+      box-shadow: 6px 6px 0 rgba(12, 21, 36, 0.05);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .research-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 10px 10px 0 rgba(29, 78, 216, 0.12);
+    }
+
+    .research-kicker {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+
+    .research-card h3 {
+      font-family: var(--display);
+      font-size: 1.15rem;
+      line-height: 1.26;
+      margin-bottom: 0.55rem;
+      color: var(--ink);
+    }
+
+    .research-card p {
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      margin-bottom: 0.85rem;
+    }
+
+    .research-card details {
+      border-top: 1px solid var(--line);
+      margin-top: 0.6rem;
+      padding-top: 0.62rem;
+    }
+
+    .research-card summary {
+      cursor: pointer;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--cobalt);
+      text-transform: uppercase;
+    }
+
+    .research-body {
+      margin-top: 0.72rem;
+      font-size: 0.84rem;
+      color: var(--ink-soft);
+    }
+
+    .research-body ul {
+      padding-left: 1.1rem;
+      display: grid;
+      gap: 0.32rem;
+    }
+
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .research-col {
+      background: var(--paper-card);
+      border: 1px solid var(--line);
+      padding: 1.25rem;
+    }
+
+    .research-col h3 {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--cobalt);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .research-col ul {
+      list-style: none;
+      display: grid;
+      gap: 0.62rem;
+      font-size: 0.87rem;
+      color: var(--ink-soft);
+    }
+
+    .research-col li strong { color: var(--ink); display: block; }
+
+    /* Contact */
+    .contact-band {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 2.5rem 2.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.5rem;
+      margin-top: 3.2rem;
+    }
+
+    .contact-band h2 {
+      color: var(--paper);
+      margin-bottom: 0.35rem;
+    }
+
+    .contact-band p {
+      color: #cbd5e1;
+      max-width: 540px;
+      font-size: 0.94rem;
+    }
+
+    .contact-band .btn-solid {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+    }
+
+    .contact-band .btn-solid:hover {
+      background: var(--cobalt);
+      color: #fff;
+      border-color: var(--cobalt);
+    }
+
+    .contact-band .btn-ghost {
+      background: transparent;
+      color: var(--paper);
+      border-color: rgba(255,255,255,0.35);
+    }
+
+    .contact-band .btn-ghost:hover {
+      border-color: #fff;
+      color: #fff;
+      background: rgba(255,255,255,0.08);
+    }
+
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 1.4rem 1.5rem 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .masthead-inner, .statement-grid, .case-explorer, .research-grid { grid-template-columns: 1fr; }
+      .case-rail { position: static; grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .cred-grid, .flow-diagram { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .systems-matrix, .tool-grid { grid-template-columns: 1fr; }
+      .case-panel { padding: 1.2rem; }
+      .chart-row { grid-template-columns: 95px 1fr 44px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="scroll-progress"></div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-index">DA</span>
+        <span>David Allen</span>
+      </a>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#education">Education</a></li>
+        </ul>
+      </nav>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="masthead">
+    <svg class="wave-svg" viewBox="0 0 1440 420" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,180 C320,290 520,70 860,190 C1120,280 1290,160 1440,120 L1440,0 L0,0 Z" fill="rgba(29,78,216,0.07)"/>
+      <path d="M0,240 C280,130 560,310 900,210 C1180,130 1320,250 1440,220 L1440,420 L0,420 Z" fill="rgba(29,78,216,0.09)"/>
+      <path d="M0,300 C380,380 680,180 1040,270 C1250,320 1360,260 1440,250" fill="none" stroke="rgba(29,78,216,0.22)" stroke-width="1.5"/>
+    </svg>
+
+    <div class="masthead-inner">
+      <div>
+        <div class="kicker-row">
+          <span class="kicker-line"></span>
+          <span>Fraud Operations · AML · Cybersecurity</span>
+        </div>
+        <h1>David Allen</h1>
+        <div class="discipline">
+          Fraud Analyst (Pre-Arbitration) @ Bank of America · Certified Penetration Tester
+        </div>
+        <p class="hero-lead">
+          I'm a 21-year-old Criminology graduate currently working at Bank of America in Credit Card Fraud Operations (Pre-Arbitration), with a strong interest and hands-on practice in penetration testing, AML transaction monitoring, and fraud analytics.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-solid">View My Projects ↓</a>
+          <a href="#research" class="btn btn-ghost">Read My Research</a>
+        </div>
+      </div>
+
+      <div class="dossier-stamp">
+        <div class="sig-script">David Allen</div>
+        <div class="meta-ledger">
+          <div class="meta-row">
+            <span class="meta-key">Current Role</span>
+            <span class="meta-val">Pre-Arbitration Associate, BofA</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Education</span>
+            <span class="meta-val">Criminology & Police Admin</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Certification</span>
+            <span class="meta-val">Certified Penetration Tester (CPT)</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-key">Interests</span>
+            <span class="meta-val">Fraud Ops · AML · VAPT · OSINT</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- 01 ABOUT -->
+    <section id="about" class="reveal">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">01</span>
+          <h2>About Me</h2>
+        </div>
+        <span class="sec-note">Who I am & what I do</span>
+      </div>
+
+      <div class="statement-grid">
+        <div class="statement-copy">
+          <p>
+            I'm currently working in <strong>Credit Card Fraud Operations at Bank of America</strong> as a Pre-Arbitration Associate, where I review credit card disputes, look into merchant responses, and help determine liability under card network rules.
+          </p>
+          <p>
+            I studied <strong>Criminology and Police Administration</strong> and recently earned my <strong>Certified Penetration Tester (CPT)</strong> certification. Because of this mix, I like looking at fraud and cybercrime from both sides—how investigations work inside a bank, and how attackers actually break into systems or move money.
+          </p>
+          <p>
+            Below are some of the projects I've put together in web security testing, suspicious transaction reporting, and fraud analytics, along with two short research notes on recent cyber and AML cases.
+          </p>
+        </div>
+
+        <div class="focus-columns">
+          <div class="focus-box">
+            <h3>Fraud & Financial Crime</h3>
+            <div class="tag-list">
+              <span>Credit Card Fraud</span>
+              <span>Chargebacks</span>
+              <span>Pre-Arbitration</span>
+              <span>AML / STR</span>
+              <span>KYC / CDD</span>
+              <span>Visa / MC / Amex Rules</span>
+            </div>
+          </div>
+          <div class="focus-box">
+            <h3>Cybersecurity & Forensics</h3>
+            <div class="tag-list">
+              <span>Penetration Testing</span>
+              <span>OSINT</span>
+              <span>Web App Testing</span>
+              <span>Digital Forensics</span>
+              <span>Account Takeover Analysis</span>
+              <span>Python / SQL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">02</span>
+          <h2>Professional Experience</h2>
+        </div>
+        <span class="sec-note">Bank of America</span>
+      </div>
+
+      <div class="exp-ledger">
+        <div class="exp-header">
+          <div>
+            <h3>Bank of America</h3>
+            <div class="exp-role">Fraud Analyst — Credit Card Fraud Operations</div>
+            <div class="exp-official">Official Designation: Pre-Arbitration Associate</div>
+          </div>
+          <div class="tag-list" style="align-self:flex-start;">
+            <span>Dispute Lifecycle</span>
+            <span>Liability Review</span>
+            <span>Card Network Rules</span>
+          </div>
+        </div>
+
+        <p style="color: var(--ink-soft); font-size:0.95rem;">
+          Working in the Credit Card Fraud Department at Bank of America, handling fraud-related disputes, reviewing merchant responses, evaluating liability, and applying card network guidelines across chargeback and pre-arbitration stages.
+        </p>
+
+        <div class="accordion open">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span>01 / Chargeback Operations</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-inner">
+              <ul>
+                <li>Review incoming credit card fraud disputes and check applicable dispute reason codes.</li>
+                <li>Inspect transaction records, customer statements, and merchant documentation.</li>
+                <li>Make sure chargeback filings follow card network rules and timelines.</li>
+                <li>Spot unusual dispute patterns and escalate possible Account Takeover (ATO) cases.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion">
+          <button class="acc-trigger" onclick="toggleAcc(this)">
+            <span>02 / Pre-Arbitration Operations</span>
+            <span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel">
+            <div class="acc-inner">
+              <ul>
+                <li>Analyze merchant responses and evidence in escalated chargeback cases.</li>
+                <li>Evaluate liability under Visa, Mastercard, and American Express dispute guidelines.</li>
+                <li>Prepare pre-arbitration cases to recover funds or avoid formal arbitration loss.</li>
+                <li>Keep clear, accurate case notes through the full dispute lifecycle.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="systems-matrix">
+          <div class="matrix-block">
+            <h4>Tools I Use</h4>
+            <div class="tool-grid">
+              <div class="tool-chip">LexisNexis <small>Identity / Screening</small></div>
+              <div class="tool-chip">TSYS <small>Card & Dispute System</small></div>
+            </div>
+          </div>
+          <div class="matrix-block">
+            <h4>Card Network Guidelines</h4>
+            <div class="tool-grid">
+              <div class="tool-chip">Visa <small>Dispute Rules</small></div>
+              <div class="tool-chip">Mastercard <small>Arbitration</small></div>
+              <div class="tool-chip">American Express <small>Fraud Claims</small></div>
+              <div class="tool-chip">Discover <small>Chargebacks</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">03</span>
+          <h2>Projects</h2>
+        </div>
+        <span class="sec-note">Click a project on the left to view details</span>
+      </div>
+
+      <div class="case-explorer">
+
+        <!-- Left Project Selector -->
+        <div class="case-rail" role="tablist" aria-label="Projects">
+          <button class="case-tab active" data-case="case-1" role="tab" aria-selected="true">
+            <span class="case-tab-code">Cybersecurity Project</span>
+            <div class="case-tab-title">Influencer Connect — Web App Pen Test</div>
+            <div class="case-tab-sub">Error Disclosure · SQLi · Kali Linux</div>
+          </button>
+
+          <button class="case-tab" data-case="case-2" role="tab" aria-selected="false">
+            <span class="case-tab-code">AML Investigation</span>
+            <div class="case-tab-title">Suspicious Transaction Report (STR)</div>
+            <div class="case-tab-sub">AML-2026-001 · Pass-Through · FIU-IND</div>
+          </button>
+
+          <button class="case-tab" data-case="case-3" role="tab" aria-selected="false">
+            <span class="case-tab-code">Data Analytics</span>
+            <div class="case-tab-title">Fraud & Chargeback Dashboard</div>
+            <div class="case-tab-sub">CNP Risk · Velocity Signals · Power BI</div>
+          </button>
+        </div>
+
+        <!-- Project Detail Area -->
+        <div class="case-stage">
+
+          <!-- ================= PROJECT 1: INFLUENCER CONNECT ================= -->
+          <article class="case-panel active" id="case-1">
+            <div class="dossier-topbar">
+              <span>Web Application Penetration Testing Report</span>
+              <span>Target: http://127.0.0.1:5000</span>
+              <span class="status-badge warn">PARTIAL / SIMULATED LAB</span>
+            </div>
+
+            <h3>Influencer Connect — Web Application Pen Test</h3>
+            <p class="case-summary">
+              A security assessment of the <strong>Influencer Connect</strong> web app (cloned from GitHub and deployed locally on Kali Linux) focusing on input validation, authentication, database security, and error handling.
+            </p>
+
+            <div class="kpi-strip">
+              <div class="kpi-cell">
+                <div class="kpi-value">2</div>
+                <div class="kpi-label">Findings</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">High / Med</div>
+                <div class="kpi-label">Simulated / Observed</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">Python / MySQL</div>
+                <div class="kpi-label">App Stack</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">Kali Linux</div>
+                <div class="kpi-label">Test Environment</div>
+              </div>
+            </div>
+
+            <div class="sub-tabs">
+              <button class="sub-tab-btn active" onclick="switchSubTab(this, 'c1-f1')">01 Error Disclosure (Observed)</button>
+              <button class="sub-tab-btn" onclick="switchSubTab(this, 'c1-f2')">02 SQL Injection (Simulated)</button>
+              <button class="sub-tab-btn" onclick="switchSubTab(this, 'c1-method')">03 Tools & Approach</button>
+            </div>
+
+            <div class="sub-pane active" id="c1-f1">
+              <div class="finding-row">
+                <div class="finding-head">
+                  <span class="finding-title">Finding 01 — Detailed Database Error Exposed on Registration</span>
+                  <span class="sev-pill sev-medium">MEDIUM · OBSERVED</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-medium" data-width="62%"></div></div>
+                <p class="finding-detail">
+                  While testing user registration, the app threw a raw Python/SQLAlchemy error in the browser instead of a generic message. It exposed internal file paths, PyMySQL details, and localhost MySQL connection info.
+                </p>
+                <div class="error-snippet">
+sqlalchemy.exc.OperationalError: (2003, "Can't connect to MySQL server on 'localhost' ([Errno 111] Connection refused)")
+                </div>
+                <p class="finding-detail">
+                  <strong>Impact:</strong> Gives attackers information about backend frameworks, file structure, and database setup. <strong>Fix:</strong> Turn off debug mode in production, use custom error pages, and log technical errors on the server only.
+                </p>
+              </div>
+            </div>
+
+            <div class="sub-pane" id="c1-f2">
+              <div class="finding-row">
+                <div class="finding-head">
+                  <span class="finding-title">Finding 02 — Potential SQL Injection in Registration / Login (Simulated)</span>
+                  <span class="sev-pill sev-high">HIGH · SIMULATED</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-high" data-width="78%"></div></div>
+                <p class="finding-detail">
+                  <strong>Test Input:</strong> <code>' OR '1'='1' --</code> in username/email fields where unsafe string concatenation could let someone bypass login or read database records.
+                </p>
+                <p class="finding-detail" style="margin-top:0.4rem;">
+                  <strong>Fix:</strong> Use parameterized queries / SQLAlchemy ORM methods, validate input on the server side, and avoid putting raw user input directly into SQL queries.
+                </p>
+              </div>
+              <div class="disclaimer-box">
+                Note: Because the local MySQL service wasn't running (Connection refused), full registration/login testing was blocked. Finding 02 is included as a simulated scenario and not a confirmed exploit.
+              </div>
+            </div>
+
+            <div class="sub-pane" id="c1-method">
+              <div class="chain">
+                <div class="chain-step">
+                  <h4>1. Setup & Reconnaissance</h4>
+                  <p>Pulled the application from GitHub, ran it locally on Kali Linux at <code>http://127.0.0.1:5000</code>, and reviewed the Python/SQLAlchemy/MySQL setup.</p>
+                </div>
+                <div class="chain-step">
+                  <h4>2. Testing Inputs & Endpoints</h4>
+                  <p>Checked registration, login, and database endpoints using Firefox and Burp Suite (planned interception), testing bad inputs and watching how errors were handled.</p>
+                </div>
+                <div class="chain-step">
+                  <h4>3. Documentation</h4>
+                  <p>Recorded the observed error, separated real findings from simulated SQLi scenarios, and wrote practical fixes for developers.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================= PROJECT 2: AML / STR ================= -->
+          <article class="case-panel" id="case-2">
+            <div class="dossier-topbar">
+              <span>Case Ref: AML-2026-001</span>
+              <span>Retail Banking · FIU-IND STR Exercise</span>
+              <span class="status-badge">ESCALATION RECOMMENDED</span>
+            </div>
+
+            <h3>Suspicious Transaction Investigation — STR Case AML-2026-001</h3>
+            <p class="case-summary">
+              A simulated AML case study on a retail savings account (ABC Bank, fictional customer Mr. Arun Kumar, Nov 2026) showing multiple third-party credits, immediate outgoing transfers, and income mismatch.
+            </p>
+
+            <div class="kpi-strip">
+              <div class="kpi-cell">
+                <div class="kpi-value">₹18.50L</div>
+                <div class="kpi-label">9 Third-Party Credits</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">₹17.60L</div>
+                <div class="kpi-label">9 Outgoing Transfers</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">₹1.70L</div>
+                <div class="kpi-label">Closing Balance</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">₹45K / mo</div>
+                <div class="kpi-label">Declared Salary</div>
+              </div>
+            </div>
+
+            <div class="sub-tabs">
+              <button class="sub-tab-btn active" onclick="switchSubTab(this, 'c2-flow')">01 Overview & Red Flags</button>
+              <button class="sub-tab-btn" onclick="switchSubTab(this, 'c2-ledger')">02 Transactions</button>
+              <button class="sub-tab-btn" onclick="switchSubTab(this, 'c2-str')">03 STR Summary</button>
+            </div>
+
+            <div class="sub-pane active" id="c2-flow">
+              <div class="flow-diagram">
+                <div class="flow-node">
+                  <span>Customer Profile</span>
+                  <strong>Mr. Arun Kumar (29)</strong>
+                  <small>Salaried employee · Monthly income ₹45,000 · Medium risk · Savings a/c opened Jun 2023.</small>
+                </div>
+                <div class="flow-node">
+                  <span>What Happened</span>
+                  <strong>9 In / 9 Out Same-Day</strong>
+                  <small>₹18.50L came in from unrelated people; ₹17.60L was sent out almost immediately to repeated beneficiaries.</small>
+                </div>
+                <div class="flow-node">
+                  <span>Pattern</span>
+                  <strong>Pass-Through Account</strong>
+                  <small>Opening ₹35K + Salary ₹45K + Credits ₹18.50L − Debits ₹17.60L = Closing ₹1.70L.</small>
+                </div>
+              </div>
+              <div class="finding-row">
+                <div class="finding-head">
+                  <span class="finding-title">Rapid Fund Movement & Income Mismatch</span>
+                  <span class="sev-pill sev-critical">HIGH CONCERN</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill bar-critical" data-width="88%"></div></div>
+                <p class="finding-detail">
+                  Credits and debits happened on the same dates (Nov 03, 05, 08, 11, 14, 18, 21, 25, 28) with repeated transfers to Beneficiaries 1–4—far above what a ₹45,000/month salaried profile should have.
+                </p>
+              </div>
+            </div>
+
+            <div class="sub-pane" id="c2-ledger">
+              <div class="data-table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date (Nov 2026)</th>
+                      <th>Activity</th>
+                      <th class="num">Credit (₹)</th>
+                      <th class="num">Debit (₹)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>01 Nov</td><td>Salary Credit</td><td class="num">45,000</td><td class="num">—</td></tr>
+                    <tr><td>03 Nov</td><td>Third-party Transfer A</td><td class="num">1,80,000</td><td class="num">—</td></tr>
+                    <tr><td>03 Nov</td><td>Beneficiary Transfer 1</td><td class="num">—</td><td class="num">1,70,000</td></tr>
+                    <tr><td>05 Nov</td><td>Third-party Transfer B</td><td class="num">2,20,000</td><td class="num">—</td></tr>
+                    <tr><td>05 Nov</td><td>Beneficiary Transfer 2</td><td class="num">—</td><td class="num">2,10,000</td></tr>
+                    <tr><td>08 Nov</td><td>Third-party Transfer C</td><td class="num">1,50,000</td><td class="num">—</td></tr>
+                    <tr><td>08 Nov</td><td>Beneficiary Transfer 3</td><td class="num">—</td><td class="num">1,40,000</td></tr>
+                    <tr><td>11 Nov</td><td>Third-party Transfer D</td><td class="num">2,60,000</td><td class="num">—</td></tr>
+                    <tr><td>11 Nov</td><td>Beneficiary Transfer 1</td><td class="num">—</td><td class="num">2,50,000</td></tr>
+                    <tr><td>14 Nov</td><td>Third-party Transfer E</td><td class="num">1,90,000</td><td class="num">—</td></tr>
+                    <tr><td>14 Nov</td><td>Beneficiary Transfer 2</td><td class="num">—</td><td class="num">1,80,000</td></tr>
+                    <tr><td>18 Nov</td><td>Third-party Transfer F</td><td class="num">2,40,000</td><td class="num">—</td></tr>
+                    <tr><td>18 Nov</td><td>Beneficiary Transfer 3</td><td class="num">—</td><td class="num">2,30,000</td></tr>
+                    <tr><td>21 Nov</td><td>Third-party Transfer G</td><td class="num">2,10,000</td><td class="num">—</td></tr>
+                    <tr><td>21 Nov</td><td>Beneficiary Transfer 4</td><td class="num">—</td><td class="num">2,00,000</td></tr>
+                    <tr><td>25 Nov</td><td>Third-party Transfer H</td><td class="num">2,00,000</td><td class="num">—</td></tr>
+                    <tr><td>25 Nov</td><td>Beneficiary Transfer 1</td><td class="num">—</td><td class="num">1,90,000</td></tr>
+                    <tr><td>28 Nov</td><td>Third-party Transfer I</td><td class="num">2,00,000</td><td class="num">—</td></tr>
+                    <tr><td>28 Nov</td><td>Beneficiary Transfer 2</td><td class="num">—</td><td class="num">1,90,000</td></tr>
+                    <tr>
+                      <td colspan="2"><strong>Total (Reconciled)</strong></td>
+                      <td class="num"><strong>20,50,000*</strong></td>
+                      <td class="num"><strong>17,60,000</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p style="font-size:0.76rem; color:var(--ink-muted); margin-top:0.4rem;">
+                *Includes ₹45,000 salary + ₹18,50,000 third-party credits. Opening ₹35,000 → Closing ₹1,70,000.
+              </p>
+            </div>
+
+            <div class="sub-pane" id="c2-str">
+              <p style="font-size:0.88rem; color:var(--ink-soft);">
+                <strong>STR Narrative Summary:</strong> Between 01–30 Nov 2026, the account received nine third-party credits totaling ₹18,50,000 and sent out nine transfers totaling ₹17,60,000 on the same days. The activity does not match the customer's declared salary of ₹45,000/month and suggests the account may be used as an intermediary to move funds between multiple parties.
+              </p>
+              <div class="ops-note">
+                <strong>Conclusion:</strong> Recommended for escalation to the AML compliance team for STR review. Source of funds and counterparty relationships need further verification.
+              </div>
+              <div class="disclaimer-box">
+                Simulated educational portfolio exercise. All names, banks, and transaction details are fictional.
+              </div>
+            </div>
+          </article>
+
+          <!-- ================= PROJECT 3: ANALYTICS ================= -->
+          <article class="case-panel" id="case-3">
+            <div class="dossier-topbar">
+              <span>Data Analytics Project</span>
+              <span>Python · SQL · Power BI</span>
+              <span class="status-badge">COMPLETED</span>
+            </div>
+
+            <h3>Credit Card Fraud & Chargeback Analytics Dashboard</h3>
+            <p class="case-summary">
+              A data analytics project using credit card transaction and dispute data to identify high-risk merchant categories, Card-Not-Present (CNP) fraud, and fast multiple-attempt patterns linked to Account Takeover.
+            </p>
+
+            <div class="kpi-strip">
+              <div class="kpi-cell">
+                <div class="kpi-value">84%</div>
+                <div class="kpi-label">Loss in CNP/MCC</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">0.94</div>
+                <div class="kpi-label">Model ROC-AUC</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">3/10m</div>
+                <div class="kpi-label">ATO Velocity Rule</div>
+              </div>
+              <div class="kpi-cell">
+                <div class="kpi-value">3-Page</div>
+                <div class="kpi-label">Power BI Dashboard</div>
+              </div>
+            </div>
+
+            <div class="sub-tabs">
+              <button class="sub-tab-btn active" onclick="switchSubTab(this, 'c3-chart')">01 Key Insights</button>
+              <button class="sub-tab-btn" onclick="switchSubTab(this, 'c3-features')">02 How It Was Built</button>
+              <button class="sub-tab-btn" onclick="switchSubTab(this, 'c3-impact')">03 Impact on Fraud Ops</button>
+            </div>
+
+            <div class="sub-pane active" id="c3-chart">
+              <div class="chart-box">
+                <div class="chart-row">
+                  <span>CNP + High-Risk MCC</span>
+                  <div class="chart-bar-bg"><div class="chart-bar" style="width: 84%"></div></div>
+                  <span>84% loss</span>
+                </div>
+                <div class="chart-row">
+                  <span>Velocity &gt;3 / 10 min</span>
+                  <div class="chart-bar-bg"><div class="chart-bar" style="width: 76%"></div></div>
+                  <span>76% ATO</span>
+                </div>
+                <div class="chart-row">
+                  <span>New Beneficiary + Night</span>
+                  <div class="chart-bar-bg"><div class="chart-bar" style="width: 62%"></div></div>
+                  <span>62% flag</span>
+                </div>
+                <div class="chart-row">
+                  <span>POS Chip &amp; Pin</span>
+                  <div class="chart-bar-bg"><div class="chart-bar" style="width: 14%; background: var(--ok)"></div></div>
+                  <span>14% base</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-pane" id="c3-features">
+              <div class="chain">
+                <div class="chain-step">
+                  <h4>1. Behavioral Features</h4>
+                  <p>Looked at transaction velocity (counts in 1h / 24h), how far an amount deviated from a customer's usual spending, night-time spikes, and new device/beneficiary flags.</p>
+                </div>
+                <div class="chain-step">
+                  <h4>2. SQL & Modeling</h4>
+                  <p>Wrote SQL queries for merchant chargeback ratios and reason-code breakdowns; tested classification/anomaly models (Random Forest / Isolation Forest) and checked Precision, Recall, and ROC-AUC.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-pane" id="c3-impact">
+              <p style="font-size:0.9rem; color:var(--ink-soft);">
+                Built a 3-page Power BI dashboard showing <strong>Fraud & Chargeback KPIs</strong>, <strong>Risk Segmentation by Merchant Category & Channel</strong>, and a <strong>High-Risk Alert Queue</strong>.
+              </p>
+              <div class="ops-note">
+                <strong>Why it matters:</strong> Helps fraud and pre-arbitration teams prioritize high-risk disputes and see which merchant categories are causing the most losses.
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 RESEARCH -->
+    <section id="research" class="reveal">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">04</span>
+          <h2>Research & Case Studies</h2>
+        </div>
+        <span class="sec-note">Cybersecurity & AML topics I've studied</span>
+      </div>
+
+      <div class="research-grid">
+
+        <!-- Research 1 -->
+        <article class="research-card">
+          <div>
+            <div class="research-kicker">Cybersecurity Research</div>
+            <h3>MOVEit Transfer SQL Injection (CVE-2023-34362) & Cl0p Group</h3>
+            <p>
+              A look at a major 2023 zero-day SQL injection (CVSS 9.8) in Progress MOVEit Transfer that was exploited by the Cl0p group to steal data from thousands of organizations.
+            </p>
+          </div>
+
+          <details open>
+            <summary>Read Key Takeaways</summary>
+            <div class="research-body">
+              <ul>
+                <li><strong>What went wrong:</strong> Unauthenticated SQL Injection (CWE-89) in the web tier, triggered through crafted input parameters.</li>
+                <li><strong>How it was exploited:</strong> Attackers used the SQLi to mint valid session tokens, drop a webshell (<code>human2.aspx</code> / LEMURLOOT), and exfiltrate files from transfer folders.</li>
+                <li><strong>How to detect & fix:</strong> Patch quickly, use parameterized queries, check logs for unexpected <code>.aspx</code> files or abnormal outbound HTTPS uploads, and block suspicious egress traffic.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+        <!-- Research 2 -->
+        <article class="research-card">
+          <div>
+            <div class="research-kicker">AML / Financial Crime Research</div>
+            <h3>TD Bank $3B BSA/AML Penalty (2024): Monitoring & SAR Failures</h3>
+            <p>
+              A study of a major US bank AML failure where weak transaction monitoring and delayed SAR/CTR filing allowed hundreds of millions in suspicious cash to move through accounts.
+            </p>
+          </div>
+
+          <details open>
+            <summary>Read Key Takeaways</summary>
+            <div class="research-body">
+              <ul>
+                <li><strong>Core failures:</strong> Delayed Currency Transaction Reports (CTRs) and Suspicious Activity Reports (SARs), understaffed compliance teams, and poorly tuned automated alert systems.</li>
+                <li><strong>Laundering pattern:</strong> Cash structuring and rapid pass-through transfers across retail accounts—similar to the red flags in my STR project.</li>
+                <li><strong>Key lesson:</strong> Strong AML needs well-calibrated alert thresholds, quick KYC vs. turnover comparisons, and clear escalation between fraud operations and compliance teams.</li>
+              </ul>
+            </div>
+          </details>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 05 EDUCATION & SKILLS -->
+    <section id="education" class="reveal">
+      <div class="sec-head">
+        <div class="sec-title-group">
+          <span class="sec-num">05</span>
+          <h2>Education & Skills</h2>
+        </div>
+        <span class="sec-note">Background & continuous learning</span>
+      </div>
+
+      <div class="cred-grid">
+        <div class="research-col">
+          <h3>Education & Certification</h3>
+          <ul>
+            <li><strong>Certified Penetration Tester (CPT)</strong> Web app testing, reconnaissance, vulnerability assessment, and reporting.</li>
+            <li><strong>Criminology & Police Administration</strong> Criminal justice, investigation methods, and policing basics.</li>
+          </ul>
+        </div>
+
+        <div class="research-col">
+          <h3>Currently Learning</h3>
+          <ul>
+            <li><strong>AML / STR & KYC</strong> Transaction monitoring, pass-through detection, and red-flag documentation.</li>
+            <li><strong>Web Security & OSINT</strong> OWASP Top 10, Burp Suite, SQLi, XSS, IDOR, and open-source checks.</li>
+            <li><strong>Digital Forensics</strong> Log analysis, error tracebacks, and evidence notes.</li>
+          </ul>
+        </div>
+
+        <div class="research-col">
+          <h3>Banking & Fraud Tools</h3>
+          <ul>
+            <li><strong>Dispute & Chargebacks</strong> Visa, Mastercard, American Express, Discover rules.</li>
+            <li><strong>Systems</strong> LexisNexis screening, TSYS dispute system, SQL/Python analytics.</li>
+            <li><strong>Account Takeover</strong> Velocity checks and compromised-account indicators.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal" style="border-bottom:none; padding-bottom:1rem;">
+      <div class="contact-band">
+        <div>
+          <h2>Get in Touch</h2>
+          <p>
+            Feel free to reach out for opportunities, questions, or discussions around fraud operations, AML, or cybersecurity.
+          </p>
+          <p style="margin-top:0.45rem; font-family:var(--mono); font-size:0.78rem; color:#93c5fd;">
+            📞 +91 8667210137 &nbsp;|&nbsp; ✉ davidallan1530@gmail.com &nbsp;|&nbsp; 🔗 linkedin.com/in/davidallan15
+          </p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="mailto:davidallan1530@gmail.com" class="btn btn-solid">Email Me</a>
+          <a href="https://www.linkedin.com/in/davidallan15" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+          <a href="tel:8667210137" class="btn btn-ghost">Call ↗</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <span>DAVID ALLEN · FRAUD OPERATIONS · AML · CYBERSECURITY</span>
+    <span id="year"></span>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressBar.style.width = ((scrollTop / height) * 100) + '%';
+    }, { passive: true });
+
+    function toggleAcc(btn) {
+      btn.parentElement.classList.toggle('open');
+    }
+
+    function animateBars(container) {
+      const bars = container.querySelectorAll('.bar-fill');
+      bars.forEach(bar => {
+        bar.style.width = '0%';
+        requestAnimationFrame(() => {
+          setTimeout(() => {
+            bar.style.width = bar.dataset.width || '0%';
+          }, 60);
+        });
+      });
+    }
+
+    const caseTabs = document.querySelectorAll('.case-tab');
+    const casePanels = document.querySelectorAll('.case-panel');
+
+    caseTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const targetId = tab.dataset.case;
+        caseTabs.forEach(t => {
+          t.classList.remove('active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+
+        casePanels.forEach(panel => {
+          panel.classList.remove('active');
+          if (panel.id === targetId) {
+            panel.classList.add('active');
+            animateBars(panel);
+          }
+        });
+      });
+    });
+
+    function switchSubTab(btn, paneId) {
+      const panel = btn.closest('.case-panel');
+      const buttons = panel.querySelectorAll('.sub-tab-btn');
+      const panes = panel.querySelectorAll('.sub-pane');
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      panes.forEach(p => {
+        p.classList.remove('active');
+        if (p.id === paneId) {
+          p.classList.add('active');
+          animateBars(p);
+        }
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.id === 'projects') {
+            const activePanel = document.querySelector('.case-panel.active');
+            if (activePanel) animateBars(activePanel);
+          }
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
